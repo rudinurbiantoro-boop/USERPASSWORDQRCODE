@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator QR Code Berbasis Tautan Data</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Generator QR Code Tautan Data</h1>
+
+        <div class="form-container">
+            <div class="security-alert">
+                ⚠️ **PERINGATAN:** QR Code akan memuat tautan yang mengandung Username dan Password di dalamnya (URL Parameter). Data sensitif ini terlihat di riwayat browser.
+            </div>
+
+            <form id="qrForm">
+                <label for="username">USERNAME:</label>
+                <input type="text" id="username" required>
+
+                <label for="password">PASSWORD:</label>
+                <input type="password" id="password" required>
+
+                <button type="submit" id="generateBtn">Generate QR Code</button>
+            </form>
+        </div>
+
+        <div id="output-area" class="output-area" style="display:none;">
+            <h2>Hasil QR Code</h2>
+            <div id="qrcode" class="qrcode-display"></div>
+            <button id="printBtn" disabled>Cetak QR Code</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script> 
+</body>
+</html>

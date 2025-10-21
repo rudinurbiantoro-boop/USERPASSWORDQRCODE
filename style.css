@@ -1,0 +1,165 @@
+/* ==================================== */
+/* 1. STYLING DASAR DAN LAYOUT */
+/* ==================================== */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* ==================================== */
+/* 2. STYLING FORMULIR DAN INPUT */
+/* ==================================== */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 0.95em;
+    color: #555;
+}
+
+input[type="text"], input[type="password"], input[type="email"] {
+    width: 95%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* Agar padding tidak melebarkan input */
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+#generateBtn, #printBtn {
+    background-color: #28a745; /* Warna hijau untuk Generate */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 25px;
+    font-size: 1em;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+#generateBtn:hover {
+    background-color: #1e7e34;
+}
+
+#printBtn {
+    background-color: #17a2b8; /* Warna biru untuk Cetak */
+    margin-top: 15px;
+}
+
+#printBtn:hover:not([disabled]) {
+    background-color: #138496;
+}
+
+#printBtn[disabled] {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Gaya Peringatan Keamanan */
+.security-alert {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+/* ==================================== */
+/* 3. STYLING OUTPUT QR CODE */
+/* ==================================== */
+.output-area {
+    margin-top: 30px;
+    text-align: center;
+    border-top: 1px solid #eee;
+    padding-top: 25px;
+}
+
+.output-area h2 {
+    color: #333;
+    font-size: 1.5em;
+}
+
+.qrcode-display {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* ==================================== */
+/* 4. MEDIA QUERY KHUSUS CETAK (PRINT) */
+/* ==================================== */
+@media print {
+    /* 1. Sembunyikan semua elemen di body secara default */
+    body * {
+        visibility: hidden;
+    }
+    
+    /* 2. Tampilkan HANYA area QR Code dan div terluarnya */
+    .container, 
+    .output-area, 
+    .output-area * {
+        visibility: visible;
+    }
+    
+    /* 3. Posisi dan style container untuk cetak */
+    .container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    /* 4. Sembunyikan Judul, Form, dan Tombol Cetak saat mencetak */
+    h1, h2, .form-container, #printBtn, .security-alert {
+        display: none !important; 
+    }
+    
+    /* 5. Pastikan canvas/QR Code muncul di tengah halaman cetak */
+    .qrcode-display {
+        display: block; 
+        text-align: center;
+        margin-top: 50px; /* Jarak dari atas halaman */
+    }
+    
+    #qr-canvas {
+        margin: 0 auto;
+        display: block;
+    }
+}
